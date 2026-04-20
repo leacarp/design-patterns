@@ -9,3 +9,11 @@
  *
  * https://refactoring.guru/es/design-patterns/singleton
  */
+
+import { configManager } from "./singleton/config-manager.ts";
+
+configManager.setConfig('apiURL', 'http://localhost:3000')
+configManager.setConfig('apikey', 'ABC123')
+configManager.setConfig('timeout', '5000')
+
+console.log(configManager.getConfig('apikey'))

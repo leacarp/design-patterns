@@ -13,7 +13,6 @@
 //* [INFO:2025-10-21:07] Aplicación iniciada correctamente.
 //* [WARNING:2025-10-21:07] El uso de memoria está alto.
 //* [ERROR:2025-10-21:07] Error de conexión a la base de datos.
-
 import { COLORS } from '../helpers/colors.ts';
 
 function formatDate(date: Date): string {
@@ -31,9 +30,19 @@ function formatDate(date: Date): string {
 type LogLevel = 'info' | 'warn' | 'error';
 
 function createLogger(level: LogLevel) {
-  // Retorna una función que recibe el "message" como argumento
-  // Completar: implementar el logger con formato y color para cada nivel
-  throw new Error('Not implemented');
+  return function(message: string) {
+    const loggersMessages = {
+      info: `${message}`,
+      warn: `${message}`,
+      error: `${message}`
+    }
+    const logColor = {
+      info: COLORS.blue,
+      warn: COLORS.yellow,
+      error: COLORS.red
+    }
+    return console.log(`%c${[level.toUpperCase()]}: ${ formatDate(new Date())} ${loggersMessages[level]}`, logColor[level])
+  }
 }
 
 // Ejemplo de uso

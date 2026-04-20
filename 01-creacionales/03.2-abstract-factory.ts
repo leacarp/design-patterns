@@ -12,6 +12,8 @@
  * https://refactoring.guru/es/design-patterns/abstract-factory
  */
 
+import { COLORS } from "../helpers/colors.ts";
+
 /**
  * !Instrucciones:
  	1.Completen las Clases de Productos:
@@ -39,22 +41,34 @@ interface Engine {
 
 // 2. Clases Concretas de Productos
 
-class ElectricCar {
+class ElectricCar implements Vehicle{
+  assemble(): void {
+    console.log('%cEnsamblando un auto electrico...', COLORS.yellow)
+  }
   // Implementación del método assemble
   // 'Ensamblando un auto eléctrico'
 }
 
-class GasCar {
+class GasCar implements Vehicle{
+  assemble(): void {
+    console.log('%cEnsamblando un auto de combustión...', COLORS.gray);
+  }
   // Implementación del método assemble
   // 'Ensamblando un auto de combustión'
 }
 
-class ElectricEngine {
+class ElectricEngine implements Engine{
+  start(): void {
+    console.log('%cArrancando motor electrico...', COLORS.orange);
+  }
   // Implementación del método start
   // 'Arrancando motor eléctrico'
 }
 
-class GasEngine {
+class GasEngine implements Engine{
+  start(): void {
+    console.log('%cArrancando motor de combustion...', COLORS.purple)
+  }
   // Implementación del método start
   // 'Arrancando motor de combustión'
 }
@@ -70,10 +84,24 @@ interface VehicleFactory {
 
 class ElectricVehicleFactory implements VehicleFactory {
   // Implementación de los métodos createVehicle y createEngine
+  createVehicle(): Vehicle {
+    return new ElectricCar()
+  }
+
+  createEngine(): Engine {
+    return new ElectricEngine()
+  }
 }
 
 class GasVehicleFactory implements VehicleFactory {
   // Implementación de los métodos createVehicle y createEngine
+  createVehicle(): Vehicle {
+    return new GasCar()
+  }
+
+  createEngine(): Engine {
+    return new GasEngine()
+  }
 }
 
 // 5. Código Cliente

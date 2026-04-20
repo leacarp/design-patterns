@@ -20,17 +20,34 @@ class DatabaseConnection {
   // Método estático para obtener la instancia única
   public static getInstance(): DatabaseConnection {
     // Completar: implementar el patrón Singleton
-    throw new Error('Method not implemented.');
+    if ( !DatabaseConnection.instance ) {
+      DatabaseConnection.instance = new DatabaseConnection()
+      console.log('%cNueva conexion establecida en la base de datos', COLORS.orange)
+    }
+
+    return DatabaseConnection.instance
   }
 
   // Método para conectar a la base de datos
   public connect(): void {
-    // Completar: si no está conectado, mostrar mensaje de conexión
+    this.connected = true
+    if ( this.connected === true ) {
+      console.log('%cConectado exitosamente a la base de datos', COLORS.green)
+      return;
+    }
+
+    console.log('Error en la conexion')
   }
 
   // Método para desconectar de la base de datos
   public disconnect(): void {
-    // Completar: desconectar y mostrar mensaje de desconexión
+    this.connected = false
+    if ( this.connected === false ) {
+     console.log('%cDesconectado de la base de datos', COLORS.red)
+     return 
+    }
+
+    console.log('Error en la desconexion')
   }
 }
 
